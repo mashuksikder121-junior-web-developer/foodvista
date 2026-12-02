@@ -28,6 +28,7 @@ import {
   signupDemoAccount,
   updateDemoProfile,
 } from '../lib/demoStore.ts';
+import { collectProjectFiles } from '../lib/projectExporter.ts';
 import {
   requireAuth,
   requireCustomerOrFirebaseAuth,
@@ -625,6 +626,20 @@ export function createApiRouter(io: SocketIOServer): Router {
       return;
     }
     res.json({ review: updated });
+  });
+
+  // Full Web Project Source & Config Export for Google Drive Backup (Bootstrap Admin only)
+  router.get('/project-export/files', requireAuth, strictLimiter, async (req: AuthRequest, res) => {
+    if (req.user?.email !== 'mashuksikder121@gmail.com') {
+      res.status(403).json({ error: 'Only the FoodVista owner Gmail can export project files.' });
+      return;
+    }
+    try {
+      const manifest = await collectProjectFiles();
+      res.json(manifest);
+    } catch {
+      res.status(500).json({ error: 'Failed to collect web project files.' });
+    }
   });
 
   // Documented modular route endpoints for REST inspection & readiness

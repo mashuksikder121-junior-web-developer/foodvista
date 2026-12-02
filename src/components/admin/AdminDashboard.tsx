@@ -5,6 +5,7 @@ import {
   CalendarClock,
   ChefHat,
   ClipboardList,
+  HardDrive,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -56,6 +57,7 @@ import {
   AdminOrdersTab,
   AdminReservationsTab,
 } from './AdminOperationsTabs.tsx';
+import { AdminDriveBackupTab } from './AdminDriveBackupTab.tsx';
 import { AdminTablesQRTab } from './AdminTablesQRTab.tsx';
 
 const NAV_ITEMS: { id: AdminTabId; label: string; icon: React.FC<{ className?: string }> }[] = [
@@ -71,6 +73,7 @@ const NAV_ITEMS: { id: AdminTabId; label: string; icon: React.FC<{ className?: s
   { id: 'customers', label: 'Customers & Staff', icon: Users },
   { id: 'reports', label: 'Reports & P&L', icon: BarChart3 },
   { id: 'settings', label: 'Website CMS', icon: Settings },
+  { id: 'drive', label: 'Google Drive ("Foodvista")', icon: HardDrive },
 ];
 
 export const AdminDashboard: React.FC<{ onBackToPublic: () => void }> = ({
@@ -338,13 +341,26 @@ export const AdminDashboard: React.FC<{ onBackToPublic: () => void }> = ({
         <main className="flex-1 p-4 sm:p-6 lg:p-8">
           {activeTab === 'overview' && (
             <div className="space-y-6">
-              <div>
-                <h1 className="font-display text-2xl font-bold text-[#171717]">
-                  Restaurant Overview
-                </h1>
-                <p className="mt-1 text-sm text-neutral-500">
-                  Live operational snapshot across orders, tables, reservations, and sales
-                </p>
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h1 className="font-display text-2xl font-bold text-[#171717]">
+                    Restaurant Overview
+                  </h1>
+                  <p className="mt-1 text-sm text-neutral-500">
+                    Live operational snapshot across orders, tables, reservations, and sales
+                  </p>
+                </div>
+
+                {isBootstrapAdmin && (
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('drive')}
+                    className="inline-flex items-center gap-2 rounded-xl bg-[#171717] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#F97316]"
+                  >
+                    <HardDrive className="h-4 w-4 text-[#F97316]" />
+                    {t.driveSaveBtn}
+                  </button>
+                )}
               </div>
 
               <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 tabular-nums">
@@ -453,6 +469,7 @@ export const AdminDashboard: React.FC<{ onBackToPublic: () => void }> = ({
             <AdminReportsAndExpensesTab expenses={expenses} inventory={inventory} />
           )}
           {activeTab === 'settings' && <AdminWebsiteSettingsTab auditLogs={auditLogs} />}
+          {activeTab === 'drive' && isBootstrapAdmin && <AdminDriveBackupTab />}
         </main>
       </div>
     </div>

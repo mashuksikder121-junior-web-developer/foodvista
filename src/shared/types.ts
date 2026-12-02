@@ -291,7 +291,8 @@ export type AdminTabId =
   | 'coupons'
   | 'customers'
   | 'reports'
-  | 'settings';
+  | 'settings'
+  | 'drive';
 
 export type StaffAccountStatus = 'active' | 'suspended' | 'terminated';
 

@@ -13,6 +13,7 @@ import {
   DEFAULT_WEBSITE_SETTINGS,
 } from '../src/data/seedDefaults.ts';
 import { createApiRouter } from '../src/server/routes/api.ts';
+import { collectProjectFiles } from '../src/server/lib/projectExporter.ts';
 import { signTableQrToken, verifyTableQrToken } from '../src/server/utils/qrToken.ts';
 import { checkProductAvailability } from '../src/shared/availability.ts';
 import { computeRecipeDeductions } from '../src/shared/inventory.ts';
@@ -388,5 +389,24 @@ describe('FoodVista Express API Endpoints', () => {
       body: JSON.stringify({ method: 'cash', amount: 500 }),
     });
     expect(payRes.status).toBe(200);
+  });
+
+  it('collectProjectFiles gathers web files for Foodvista Drive backup while excluding secrets & node_modules', async () => {
+    const manifest = await collectProjectFiles();
+    expect(manifest.projectName).toBe('Foodvista');
+    expect(manifest.totalFiles).toBeGreaterThan(10);
+
+    const paths = manifest.files.map((f) => f.path);
+    expect(paths).toContain('package.json');
+    expect(paths).toContain('index.html');
+    expect(paths).toContain('src/App.tsx');
+    expect(paths.some((p) => p.startsWith('node_modules/'))).toBe(false);
+    expect(paths.some((p) => p.startsWith('data/'))).toBe(false);
+    expect(paths.some((p) => p === '.env' || p === '.env.local')).toBe(false);
+  });
+
+  it('GET /project-export/files rejects unauthenticated requests with 401', async () => {
+    const res = await fetch(`${baseUrl}/project-export/files`);
+    expect(res.status).toBe(401);
   });
 });

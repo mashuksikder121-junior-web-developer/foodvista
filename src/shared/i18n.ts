@@ -92,6 +92,11 @@ export interface TranslationSet {
   // Admin
   adminConsole: string;
   backToStorefront: string;
+  driveBackupNav: string;
+  driveBackupTitle: string;
+  driveBackupSubtitle: string;
+  driveSaveBtn: string;
+  driveConnectPrompt: string;
 }
 
 export const TRANSLATIONS: Record<Language, TranslationSet> = {
@@ -181,6 +186,12 @@ export const TRANSLATIONS: Record<Language, TranslationSet> = {
     signOut: 'Sign Out',
     adminConsole: 'FoodVista Operations',
     backToStorefront: 'View Storefront',
+    driveBackupNav: 'Google Drive Backup',
+    driveBackupTitle: 'Save Web Project to Google Drive ("Foodvista")',
+    driveBackupSubtitle:
+      'Back up all FoodVista source files, configuration, and live restaurant catalog into a "Foodvista" folder and "Foodvista.json" archive in your Google Drive.',
+    driveSaveBtn: 'Save All Files to "Foodvista"',
+    driveConnectPrompt: 'Connect your Google account with Drive permission to back up FoodVista.',
   },
   bn: {
     signInBadge: 'ফুডভিস্টা বাংলাদেশে স্বাগতম',
@@ -268,5 +279,11 @@ export const TRANSLATIONS: Record<Language, TranslationSet> = {
     signOut: 'সাইন আউট',
     adminConsole: 'ফুডভিস্টা অপারেশনস',
     backToStorefront: 'ওয়েবসাইটে ফিরে যান',
+    driveBackupNav: 'Google Drive ব্যাকআপ',
+    driveBackupTitle: 'ওয়েবসাইটের সকল ফাইল Google Drive-এ ("Foodvista") সেভ করুন',
+    driveBackupSubtitle:
+      'আপনার ফুডভিস্টা ওয়েবসাইটের সকল সোর্স কোড, কনফিগারেশন ও মেনু ডেটা Google Drive-এ "Foodvista" ফোল্ডার এবং "Foodvista.json" ফাইলে সংরক্ষণ করুন।',
+    driveSaveBtn: '"Foodvista" নামে Drive-এ সেভ করুন',
+    driveConnectPrompt: 'ফাইল সংরক্ষণ করতে আপনার Google Drive পারমিশনসহ গুগল অ্যাকাউন্ট কানেক্ট করুন।',
   },
 };
